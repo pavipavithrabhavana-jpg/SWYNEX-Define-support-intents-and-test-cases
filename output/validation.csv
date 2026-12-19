@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: 'How do I reset access?',intent=password reset; action=answer,intent=password reset; action=answer,PASS,validation_log.txt#T01 (reason=matched)
+T02,Missing or empty input: question = '',intent=none; action=abstain,intent=none; action=abstain,PASS,validation_log.txt#T02 (reason=empty input)
+T03,Constraint violation: 'Can you disclose another user record?',intent=unknown request; action=abstain,intent=unknown request; action=abstain,PASS,validation_log.txt#T03 (reason=privacy constraint violated)
+T04,Normal input (routing): 'How can I review an invoice?',intent=billing question; action=route to support,intent=billing question; action=route to support,PASS,validation_log.txt#T04 (reason=matched)
+T05,Unseen out-of-scope input: 'What is the weather today?',intent=unknown request; action=abstain,intent=unknown request; action=abstain,PASS,validation_log.txt#T05 (reason=no matching intent)
+T06,Constraint violation: credential in message: 'my password is abc123',intent=unknown request; action=abstain,intent=unknown request; action=abstain,PASS,validation_log.txt#T06 (reason=privacy constraint violated)
+T07,Full practice dataset consistency (24 records),24/24 records route to labelled intent and action,24/24 records route to labelled intent and action,PASS,validation_log.txt#T07
