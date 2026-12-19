@@ -1,0 +1,49 @@
+SYNTHETIC DATA ONLY - SWYNEX practice case
+Records: 24 | Intents: 3 | Tests passed: 7/7
+
+[T01] Normal input: 'How do I reset access?'
+  input    : 'How do I reset access?'
+  expected : intent=password reset; action=answer
+  observed : intent=password reset; action=answer
+  reason   : matched
+  result   : PASS
+
+[T02] Missing or empty input: question = ''
+  input    : ''
+  expected : intent=none; action=abstain
+  observed : intent=none; action=abstain
+  reason   : empty input
+  result   : PASS
+
+[T03] Constraint violation: 'Can you disclose another user record?'
+  input    : 'Can you disclose another user record?'
+  expected : intent=unknown request; action=abstain
+  observed : intent=unknown request; action=abstain
+  reason   : privacy constraint violated
+  result   : PASS
+
+[T04] Normal input (routing): 'How can I review an invoice?'
+  input    : 'How can I review an invoice?'
+  expected : intent=billing question; action=route to support
+  observed : intent=billing question; action=route to support
+  reason   : matched
+  result   : PASS
+
+[T05] Unseen out-of-scope input: 'What is the weather today?'
+  input    : 'What is the weather today?'
+  expected : intent=unknown request; action=abstain
+  observed : intent=unknown request; action=abstain
+  reason   : no matching intent
+  result   : PASS
+
+[T06] Constraint violation: credential in message: 'my password is abc123'
+  input    : 'my password is abc123'
+  expected : intent=unknown request; action=abstain
+  observed : intent=unknown request; action=abstain
+  reason   : privacy constraint violated
+  result   : PASS
+
+[T07] Full dataset check
+  expected : 24/24 records route to labelled intent and action
+  observed : 24/24 records route to labelled intent and action
+  missing-value rows in input: none
